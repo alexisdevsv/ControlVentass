@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas | ControlVentas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">CV</div>
+    <h1>ControlVentas</h1>
+    <p>Registro diario del negocio</p>
+</header>
+
+<main class="contenedor">
+
+    <section class="seccion">
+        <h2>Nueva venta</h2>
+
+        <form id="formVenta">
+
+            <label for="fechaVenta">Fecha de venta</label>
+            <input type="date" id="fechaVenta" required>
+
+            <h3>Productos de la venta</h3>
+
+            <div id="productosVenta"></div>
+
+            <button type="button" id="botonAgregarProducto">
+                + Agregar producto
+            </button>
+
+            <div class="resumen-venta">
+                <h3>Total de la venta</h3>
+                <p id="totalVenta">$0.00</p>
+            </div>
+
+            <button type="submit" id="botonGuardarVenta">
+                Registrar venta
+            </button>
+
+            <p id="mensajeVenta"></p>
+
+        </form>
+    </section>
+
+    <section class="seccion">
+        <h2>Historial de ventas</h2>
+
+        <label for="buscarVenta">Buscar venta</label>
+        <input
+            type="text"
+            id="buscarVenta"
+            placeholder="Buscar por fecha o número de venta"
+        >
+
+        <div id="listaVentas"></div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ventas.js"></script>
+
+</body>
+</html>

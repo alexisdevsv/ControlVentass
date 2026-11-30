@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlVentas | Tienda Mirna</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">CV</div>
+        <h1>ControlVentas</h1>
+        <p>Registro y administración del negocio</p>
+    </header>
+
+    <main>
+
+        <!-- INICIO DE SESIÓN -->
+        <section id="panelLogin">
+            <h2>Iniciar sesión</h2>
+
+            <form id="formLogin">
+                <label for="emailLogin">Correo electrónico</label>
+                <input type="email" id="emailLogin" required>
+
+                <label for="passwordLogin">Contraseña</label>
+                <input type="password" id="passwordLogin" required>
+
+                <button type="submit" id="botonLogin">
+                    Iniciar sesión
+                </button>
+            </form>
+        </section>
+
+        <!-- MENÚ PRINCIPAL -->
+        <section id="panelPrincipal" hidden>
+
+            <div class="bienvenida">
+                <h2>Panel principal</h2>
+                <p>Bienvenido a ControlVentas</p>
+                <p id="usuarioSesion"></p>
+                <button id="cerrarSesion" type="button">
+                    Cerrar sesión
+                </button>
+            </div>
+
+            <div class="menu-modulos">
+
+                <a href="ventas.html" class="modulo">
+                    <h3>Ventas</h3>
+                    <p>Registrar y consultar ventas.</p>
+                </a>
+
+                <a href="productos.html" class="modulo">
+                    <h3>Productos</h3>
+                    <p>Administrar el catálogo de productos.</p>
+                </a>
+
+                <a href="compras.html" class="modulo">
+                    <h3>Compras</h3>
+                    <p>Registrar compras de mercadería.</p>
+                </a>
+
+                <a href="gastos.html" class="modulo">
+                    <h3>Gastos</h3>
+                    <p>Controlar los gastos del negocio.</p>
+                </a>
+
+                <a href="reportes.html" class="modulo">
+                    <h3>Reportes</h3>
+                    <p>Consultar los resultados del negocio.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <p id="mensaje" class="mensaje"></p>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

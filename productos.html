@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | ControlVentas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CV</div>
+    <h1>ControlVentas</h1>
+    <p>Catálogo de productos - Tienda Mirna</p>
+</header>
+
+<main>
+
+    <section id="panelProductos">
+
+        <div class="bienvenida">
+            <h2>Catálogo de productos</h2>
+            <p>Administración de mercadería</p>
+            <a href="index.html">Volver al menú principal</a>
+        </div>
+
+        <section class="formulario-productos">
+
+            <h3>Registrar nuevo producto</h3>
+
+            <form id="formProducto">
+
+                <label for="nombreProducto">Nombre del producto</label>
+                <input
+                    type="text"
+                    id="nombreProducto"
+                    placeholder="Ej. Pilsener"
+                    required
+                >
+
+                <label for="varianteProducto">Variante / tamaño</label>
+                <input
+                    type="text"
+                    id="varianteProducto"
+                    placeholder="Ej. 16 onzas, 330 ml, sabor fresa"
+                >
+
+                <label for="unidadProducto">Unidad de medida</label>
+                <input
+                    type="text"
+                    id="unidadProducto"
+                    placeholder="Ej. Caja, fardo, paquete, bolsa"
+                    required
+                >
+
+                <label for="cantidadContenido">Cantidad por presentación</label>
+                <input
+                    type="number"
+                    id="cantidadContenido"
+                    min="0.01"
+                    step="any"
+                    placeholder="Ej. 12"
+                    required
+                >
+
+                <label for="costoProducto">Costo de compra ($)</label>
+                <input
+                    type="number"
+                    id="costoProducto"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ej. 33.00"
+                    required
+                >
+
+                <label for="precioProducto">Precio de venta por unidad ($)</label>
+                <input
+                    type="number"
+                    id="precioProducto"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ej. 1.75"
+                    required
+                >
+
+                <label for="existenciaProducto">
+                    Existencias iniciales (presentaciones)
+                </label>
+                <input
+                    type="number"
+                    id="existenciaProducto"
+                    min="0"
+                    step="1"
+                    placeholder="Ej. 0"
+                    required
+                >
+
+                <label for="minimoProducto">
+                    Existencia mínima (presentaciones)
+                </label>
+                <input
+                    type="number"
+                    id="minimoProducto"
+                    min="0"
+                    step="1"
+                    value="0"
+                    required
+                >
+
+                <button type="submit" id="botonGuardarProducto">
+                    Guardar producto
+                </button>
+
+            </form>
+
+            <p id="mensajeProducto" class="mensaje"></p>
+
+        </section>
+
+        <section class="catalogo">
+
+            <h3>Productos registrados</h3>
+
+            <input
+                type="search"
+                id="buscarProducto"
+                placeholder="Buscar producto..."
+            >
+
+            <div id="listaCatalogo">
+                Cargando productos...
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="productos.js"></script>
+
+</body>
+</html>

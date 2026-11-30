@@ -1,0 +1,285 @@
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #263238;
+    min-height: 100vh;
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+header {
+    background: #13795b;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    background: white;
+    color: #13795b;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 0 auto 12px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+
+main {
+    width: 92%;
+    max-width: 1050px;
+    margin: 40px auto;
+}
+
+/* =====================================
+   INICIO DE SESIÓN
+===================================== */
+
+#panelLogin {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    margin: 45px auto;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+}
+
+#panelLogin h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #13795b;
+    font-size: 23px;
+}
+
+#formLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formLogin label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #374151;
+}
+
+#formLogin input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dce2;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#formLogin input:focus {
+    border-color: #13795b;
+    box-shadow: 0 0 0 3px rgba(19, 121, 91, 0.10);
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    background: #13795b;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #0e6349;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#botonLogin {
+    margin-top: 12px;
+}
+
+/* =====================================
+   PANEL PRINCIPAL
+===================================== */
+
+#panelPrincipal {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.05);
+}
+
+.bienvenida {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.bienvenida h2 {
+    width: 100%;
+    color: #13795b;
+    font-size: 24px;
+}
+
+.bienvenida p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#usuarioSesion {
+    font-weight: bold;
+    color: #374151;
+}
+
+#cerrarSesion {
+    margin-left: auto;
+    background: #e9eef0;
+    color: #374151;
+}
+
+#cerrarSesion:hover {
+    background: #dce3e6;
+}
+
+/* =====================================
+   MENÚ DE MÓDULOS
+===================================== */
+
+.menu-modulos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.modulo {
+    display: block;
+    padding: 25px;
+    border: 1px solid #e1e7e5;
+    border-radius: 12px;
+    background: #ffffff;
+    text-decoration: none;
+    color: #263238;
+    transition: 0.2s;
+}
+
+.modulo:hover {
+    border-color: #13795b;
+    background: #f2faf6;
+    transform: translateY(-3px);
+}
+
+.modulo h3 {
+    color: #13795b;
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.modulo p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   MENSAJES
+===================================== */
+
+.mensaje {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #b42318;
+}
+
+/* =====================================
+   OCULTAR ELEMENTOS
+===================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   ADAPTACIÓN A CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        margin: 25px auto;
+    }
+
+    #panelLogin {
+        padding: 25px 20px;
+        margin: 25px auto;
+    }
+
+    #panelPrincipal {
+        padding: 22px 16px;
+    }
+
+    .menu-modulos {
+        grid-template-columns: 1fr;
+    }
+
+    .bienvenida {
+        align-items: flex-start;
+    }
+
+    #cerrarSesion {
+        margin-left: 0;
+    }
+}

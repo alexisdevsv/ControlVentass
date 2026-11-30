@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras | ControlVentas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">CV</div>
+    <h1>ControlVentas</h1>
+    <p>Registro de compras - Tienda Mirna</p>
+</header>
+
+<main>
+
+    <section id="panelCompras">
+
+        <div class="bienvenida">
+            <h2>Registro de compras</h2>
+            <p>Administración de compras y abastecimiento</p>
+            <a href="index.html">Volver al menú principal</a>
+        </div>
+
+        <!-- FORMULARIO DE COMPRA -->
+        <section class="formulario-productos">
+
+            <h3>Nueva compra</h3>
+
+            <form id="formCompra">
+
+                <label for="fechaCompra">Fecha de compra</label>
+                <input
+                    type="datetime-local"
+                    id="fechaCompra"
+                    required
+                >
+
+                <label for="proveedorCompra">Proveedor</label>
+                <input
+                    type="text"
+                    id="proveedorCompra"
+                    placeholder="Nombre del proveedor"
+                >
+
+                <div class="seccion-productos-compra">
+
+                    <h3>Productos de la compra</h3>
+
+                    <div id="productosCompra">
+                        <!-- Las filas se agregarán mediante JavaScript -->
+                    </div>
+
+                    <button
+                        type="button"
+                        id="botonAgregarProducto"
+                    >
+                        + Agregar producto
+                    </button>
+
+                </div>
+
+                <div class="resumen-compra">
+
+                    <h3>Resumen de compra</h3>
+
+                    <p>
+                        Total de la compra:
+                        <strong id="totalCompra">$0.00</strong>
+                    </p>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="botonGuardarCompra"
+                >
+                    Guardar compra
+                </button>
+
+            </form>
+
+            <p id="mensajeCompra" class="mensaje"></p>
+
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="catalogo">
+
+            <h3>Historial de compras</h3>
+
+            <input
+                type="search"
+                id="buscarCompra"
+                placeholder="Buscar proveedor..."
+            >
+
+            <div id="listaCompras">
+                Cargando historial...
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="compras.js"></script>
+
+</body>
+</html>
