@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | ControlVentas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">CV</div>
+    <h1>ControlVentas</h1>
+    <p>Reportes financieros - Tienda Mirna</p>
+</header>
+
+<main class="pagina-reportes">
+
+    <div class="encabezado-modulo">
+        <div>
+            <h2>Reportes financieros</h2>
+            <p>Resumen del rendimiento económico del negocio</p>
+        </div>
+
+        <a href="index.html" class="enlace-volver">
+            ← Volver al menú
+        </a>
+    </div>
+
+    <section class="tarjeta-modulo">
+
+        <h3>Consultar período</h3>
+
+        <div class="filtros-reportes">
+
+            <div>
+                <label for="fechaInicioReporte">Desde</label>
+                <input type="date" id="fechaInicioReporte">
+            </div>
+
+            <div>
+                <label for="fechaFinReporte">Hasta</label>
+                <input type="date" id="fechaFinReporte">
+            </div>
+
+            <button type="button" id="botonConsultarReporte">
+                Consultar
+            </button>
+
+        </div>
+
+        <p id="mensajeReporte" class="mensaje"></p>
+
+    </section>
+
+    <section class="seccion-indicadores">
+
+        <article class="indicador-reporte">
+            <span>Ingresos por ventas</span>
+            <strong id="reporteIngresos">$0.00</strong>
+            <small>Dinero generado por ventas</small>
+        </article>
+
+        <article class="indicador-reporte">
+            <span>Costo de ventas</span>
+            <strong id="reporteCostoVentas">$0.00</strong>
+            <small>Costo de los productos vendidos</small>
+        </article>
+
+        <article class="indicador-reporte indicador-positivo">
+            <span>Ganancia bruta</span>
+            <strong id="reporteGananciaBruta">$0.00</strong>
+            <small>Ingresos menos costo de ventas</small>
+        </article>
+
+        <article class="indicador-reporte indicador-negativo">
+            <span>Gastos del negocio</span>
+            <strong id="reporteGastos">$0.00</strong>
+            <small>Gastos registrados en el período</small>
+        </article>
+
+    </section>
+
+    <section class="resultado-reporte">
+
+        <span>Resultado neto del período</span>
+
+        <strong id="reporteResultadoNeto">$0.00</strong>
+
+        <p id="mensajeResultado">
+            Resultado después de descontar los gastos.
+        </p>
+
+    </section>
+
+    <section class="tarjeta-modulo">
+
+        <h3>Resumen de operaciones</h3>
+
+        <div class="resumen-operaciones">
+
+            <div>
+                <span>Ventas registradas</span>
+                <strong id="cantidadVentas">0</strong>
+            </div>
+
+            <div>
+                <span>Compras registradas</span>
+                <strong id="cantidadCompras">0</strong>
+            </div>
+
+            <div>
+                <span>Gastos registrados</span>
+                <strong id="cantidadGastosReporte">0</strong>
+            </div>
+
+            <div>
+                <span>Total de compras</span>
+                <strong id="reporteCompras">$0.00</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="tarjeta-modulo">
+
+        <h3>Interpretación del período</h3>
+
+        <div id="interpretacionReporte">
+            Selecciona un período para consultar los resultados.
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="reportes.js"></script>
+
+</body>
+</html>

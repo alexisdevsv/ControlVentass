@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastos | ControlVentas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">CV</div>
+    <h1>ControlVentas</h1>
+    <p>Control de gastos - Tienda Mirna</p>
+</header>
+
+<main class="pagina-gastos">
+
+    <div class="encabezado-modulo">
+        <div>
+            <h2>Control de gastos</h2>
+            <p>Registro y administración de los gastos del negocio</p>
+        </div>
+
+        <a href="index.html" class="enlace-volver">
+            ← Volver al menú
+        </a>
+    </div>
+
+    <section class="tarjeta-modulo">
+
+        <h3>Registrar nuevo gasto</h3>
+
+        <form id="formGasto">
+
+            <div class="formulario-gastos">
+
+                <div class="campo-gasto">
+                    <label for="conceptoGasto">Concepto del gasto</label>
+                    <input
+                        type="text"
+                        id="conceptoGasto"
+                        placeholder="Ej. Pago de energía eléctrica"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="campo-gasto">
+                    <label for="categoriaGasto">Categoría</label>
+                    <select id="categoriaGasto">
+                        <option value="">Seleccionar categoría</option>
+                        <option value="Servicios básicos">Servicios básicos</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Alimentación">Alimentación</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                        <option value="Limpieza">Limpieza</option>
+                        <option value="Alquiler">Alquiler</option>
+                        <option value="Impuestos">Impuestos</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="campo-gasto">
+                    <label for="montoGasto">Monto del gasto ($)</label>
+                    <input
+                        type="number"
+                        id="montoGasto"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Ej. 5.00"
+                        required
+                    >
+                </div>
+
+                <div class="campo-gasto">
+                    <label for="fechaGasto">Fecha y hora</label>
+                    <input
+                        type="datetime-local"
+                        id="fechaGasto"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" id="botonGuardarGasto">
+                Registrar gasto
+            </button>
+
+        </form>
+
+        <p id="mensajeGasto" class="mensaje"></p>
+
+    </section>
+
+    <section class="resumen-gastos">
+
+        <div class="tarjeta-resumen-gastos">
+            <span>Total de gastos mostrados</span>
+            <strong id="totalGastos">$0.00</strong>
+        </div>
+
+        <div class="tarjeta-resumen-gastos">
+            <span>Registros encontrados</span>
+            <strong id="cantidadGastos">0</strong>
+        </div>
+
+    </section>
+
+    <section class="tarjeta-modulo">
+
+        <div class="encabezado-historial-gastos">
+            <div>
+                <h3>Historial de gastos</h3>
+                <p>Consulta los gastos registrados</p>
+            </div>
+
+            <input
+                type="search"
+                id="buscarGasto"
+                placeholder="Buscar concepto o categoría..."
+            >
+        </div>
+
+        <div id="listaGastos">
+            Cargando gastos...
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="gastos.js"></script>
+
+</body>
+</html>
