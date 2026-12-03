@@ -1,7 +1,7 @@
 
- // =============================================
- // CONTROLVENTAS - MODULO DE REPORTES
- // =============================================
+// =============================================
+// CONTROLVENTAS - MODULO DE REPORTES
+// =============================================
 
 const SUPABASE_URL = "https://vidozorxwaugmuetsebt.supabase.co";
 
@@ -76,66 +76,91 @@ function obtenerInicioMes() {
     return `${anio}-${mes}-01`;
 }
 
-function escaparHTML(valor) {
-    return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    }[caracter]));
-}
-
 // =============================================
 // VERIFICAR SESION Y AUTORIZACION
+// CON DIAGNOSTICO POR PASOS
 // =============================================
 
 async function verificarSesion() {
 
-    const { data, error } =
-        await clienteSupabase.auth.getSession();
+    console.log("PASO 1: Iniciando verificación de sesión");
 
-    if (error) throw error;
+    try {
 
-    const session = data.session;
+        console.log("PASO 2: Consultando sesión de Supabase");
 
-    if (!session) {
-        window.location.href = "index.html";
-        return false;
+        const { data, error } =
+            await clienteSupabase.auth.getSession();
+
+        console.log("PASO 3: Respuesta de sesión recibida");
+        console.log("DATOS DE SESIÓN:", data);
+        console.log("ERROR DE SESIÓN:", error);
+
+        if (error) throw error;
+
+        const session = data.session;
+
+        if (!session) {
+            console.error("No existe una sesión activa.");
+            window.location.href = "index.html";
+            return false;
+        }
+
+        console.log("PASO 4: Usuario identificado:", session.user.id);
+
+        const { data: miembro, error: errorMiembro } =
+            await clienteSupabase
+                .from("miembros")
+                .select("rol")
+                .eq("negocio_id", NEGOCIO_ID)
+                .eq("user_id", session.user.id)
+                .maybeSingle();
+
+        console.log("PASO 5: Respuesta de autorización");
+        console.log("MIEMBRO:", miembro);
+        console.log("ERROR DE AUTORIZACIÓN:", errorMiembro);
+
+        if (errorMiembro) throw errorMiembro;
+
+        if (!miembro || miembro.rol !== "administrador") {
+            console.error("El usuario no tiene autorización.");
+            alert("No tienes autorización para consultar los reportes.");
+            window.location.href = "index.html";
+            return false;
+        }
+
+        console.log("PASO 6: Usuario autorizado correctamente");
+
+        return true;
+
+    } catch (error) {
+
+        console.error("ERROR EN VERIFICACIÓN:", error);
+
+        throw error;
     }
-
-    const { data: miembro, error: errorMiembro } =
-        await clienteSupabase
-            .from("miembros")
-            .select("rol")
-            .eq("negocio_id", NEGOCIO_ID)
-            .eq("user_id", session.user.id)
-            .maybeSingle();
-
-    if (errorMiembro) throw errorMiembro;
-
-    if (!miembro || miembro.rol !== "administrador") {
-        alert("No tienes autorización para consultar los reportes.");
-        window.location.href = "index.html";
-        return false;
-    }
-
-    return true;
 }
 
 // =============================================
 // CONSULTAR VENTAS
+// PRUEBA DIRECTA SIN FILTRO DE FECHAS
 // =============================================
 
 async function consultarVentas(inicio, fin) {
 
+    console.log("PASO 7: Consultando ventas en Supabase");
+
     const { data, error } = await clienteSupabase
         .from("ventas")
-        .select("id, fecha, total")
+        .select("id, fecha, total, negocio_id")
         .eq("negocio_id", NEGOCIO_ID)
-        .gte("fecha", inicio)
-        .lt("fecha", fin)
         .order("fecha", { ascending: true });
+
+    console.log("===== PRUEBA DIRECTA DE VENTAS =====");
+    console.log("DATOS RECIBIDOS:", data);
+    console.log("ERROR:", error);
+    console.log("CANTIDAD DE VENTAS:", data ? data.length : 0);
+    console.log("====================================");
 
     if (error) throw error;
 
@@ -148,18 +173,22 @@ async function consultarVentas(inicio, fin) {
 
 async function consultarDetallesVentas(ventas) {
 
-    if (ventas.length === 0) return [];
+    console.log("PASO 8: Consultando detalles de ventas");
+
+    if (ventas.length === 0) {
+        console.warn("No hay ventas para consultar sus detalles.");
+        return [];
+    }
 
     const idsVentas = ventas.map(venta => venta.id);
 
     const { data, error } = await clienteSupabase
         .from("detalle_ventas")
-        .select(`
-            venta_id,
-            cantidad,
-            costo_unitario
-        `)
+        .select("venta_id, cantidad, costo_unitario")
         .in("venta_id", idsVentas);
+
+    console.log("DETALLES DE VENTAS:", data);
+    console.log("ERROR EN DETALLES:", error);
 
     if (error) throw error;
 
@@ -172,12 +201,17 @@ async function consultarDetallesVentas(ventas) {
 
 async function consultarCompras(inicio, fin) {
 
+    console.log("PASO 9: Consultando compras");
+
     const { data, error } = await clienteSupabase
         .from("compras")
         .select("id, fecha, total")
         .eq("negocio_id", NEGOCIO_ID)
         .gte("fecha", inicio)
         .lt("fecha", fin);
+
+    console.log("COMPRAS RECIBIDAS:", data);
+    console.log("ERROR EN COMPRAS:", error);
 
     if (error) throw error;
 
@@ -190,12 +224,17 @@ async function consultarCompras(inicio, fin) {
 
 async function consultarGastos(inicio, fin) {
 
+    console.log("PASO 10: Consultando gastos");
+
     const { data, error } = await clienteSupabase
         .from("gastos")
         .select("id, fecha, concepto, categoria, monto")
         .eq("negocio_id", NEGOCIO_ID)
         .gte("fecha", inicio)
         .lt("fecha", fin);
+
+    console.log("GASTOS RECIBIDOS:", data);
+    console.log("ERROR EN GASTOS:", error);
 
     if (error) throw error;
 
@@ -224,6 +263,8 @@ function calcularCostoVentas(detalles) {
 
 function mostrarResultados(datos) {
 
+    console.log("PASO 11: Calculando resultados financieros");
+
     const ingresos = datos.ventas.reduce(
         (total, venta) => total + Number(venta.total || 0),
         0
@@ -245,29 +286,25 @@ function mostrarResultados(datos) {
 
     const resultadoNeto = gananciaBruta - totalGastos;
 
-    // Indicadores financieros
+    console.log("===== RESULTADOS FINANCIEROS =====");
+    console.log("Ingresos:", ingresos);
+    console.log("Costo de ventas:", costoVentas);
+    console.log("Ganancia bruta:", gananciaBruta);
+    console.log("Gastos:", totalGastos);
+    console.log("Compras:", totalCompras);
+    console.log("Resultado neto:", resultadoNeto);
+    console.log("==================================");
 
     reporteIngresos.textContent = formatoDinero(ingresos);
-
     reporteCostoVentas.textContent = formatoDinero(costoVentas);
-
     reporteGananciaBruta.textContent = formatoDinero(gananciaBruta);
-
     reporteGastos.textContent = formatoDinero(totalGastos);
-
     reporteResultadoNeto.textContent = formatoDinero(resultadoNeto);
-
     reporteCompras.textContent = formatoDinero(totalCompras);
 
-    // Cantidad de operaciones
-
     cantidadVentas.textContent = datos.ventas.length;
-
     cantidadCompras.textContent = datos.compras.length;
-
     cantidadGastosReporte.textContent = datos.gastos.length;
-
-    // Interpretación del resultado
 
     if (resultadoNeto > 0) {
 
@@ -291,12 +328,10 @@ function mostrarResultados(datos) {
         mensajeResultado.style.color = "#64748b";
     }
 
-    // Interpretación adicional
-
     interpretacionReporte.innerHTML = `
         <p>
             Se registraron <strong>${datos.ventas.length}</strong>
-            ventas durante el período consultado.
+            ventas durante la consulta.
         </p>
 
         <p>
@@ -314,7 +349,7 @@ function mostrarResultados(datos) {
         </p>
 
         <p>
-            Además, se registraron
+            Se registraron
             <strong>${datos.compras.length}</strong>
             compras por un total de
             <strong>${formatoDinero(totalCompras)}</strong>.
@@ -330,7 +365,16 @@ function mostrarResultados(datos) {
 
 async function generarReporte() {
 
-    if (!moduloAutorizado) return;
+    console.log("PRUEBA A: ENTRÓ A generarReporte()");
+    console.log("PRUEBA B: BOTÓN DESHABILITADO:", botonConsultarReporte.disabled);
+    console.log("PRUEBA C: FECHA INICIO:", fechaInicioReporte.value);
+    console.log("PRUEBA D: FECHA FIN:", fechaFinReporte.value);
+    console.log("PRUEBA E: MÓDULO AUTORIZADO:", moduloAutorizado);
+
+    if (!moduloAutorizado) {
+        console.warn("Reporte detenido: módulo no autorizado.");
+        return;
+    }
 
     if (botonConsultarReporte.disabled) return;
 
@@ -356,9 +400,6 @@ async function generarReporte() {
 
     try {
 
-        // Se usa el día siguiente como límite exclusivo
-        // para incluir todas las horas del último día.
-
         const fechaInicioISO = new Date(
             inicio + "T00:00:00"
         ).toISOString();
@@ -373,6 +414,13 @@ async function generarReporte() {
 
         const fechaFinISO = fechaFinSiguiente.toISOString();
 
+        console.log("PASO 6.1: Iniciando consultas del reporte");
+
+
+        console.log("ANTES DE CONSULTAR VENTAS, COMPRAS Y GASTOS");
+        console.log("FECHA INICIO:", fechaInicioISO);
+        console.log("FECHA FIN:", fechaFinISO);
+
         const [ventas, compras, gastos] = await Promise.all([
 
             consultarVentas(fechaInicioISO, fechaFinISO),
@@ -385,6 +433,13 @@ async function generarReporte() {
 
         const detalles = await consultarDetallesVentas(ventas);
 
+        console.log("===== DIAGNOSTICO DE REPORTES =====");
+        console.log("VENTAS:", ventas);
+        console.log("DETALLES:", detalles);
+        console.log("COMPRAS:", compras);
+        console.log("GASTOS:", gastos);
+        console.log("===================================");
+
         mostrarResultados({
             ventas: ventas,
             detalles: detalles,
@@ -392,13 +447,11 @@ async function generarReporte() {
             gastos: gastos
         });
 
-        mostrarMensaje(
-            "Reporte actualizado correctamente."
-        );
+        mostrarMensaje("Reporte actualizado correctamente.");
 
     } catch (error) {
 
-        console.error("Error generando reporte:", error);
+        console.error("ERROR GENERANDO REPORTE:", error);
 
         mostrarMensaje(
             "No se pudo generar el reporte: " + error.message,
@@ -416,7 +469,10 @@ async function generarReporte() {
 // INICIAR MODULO
 // =============================================
 
+
 async function iniciarModuloReportes() {
+
+    console.log("INICIANDO MODULO DE REPORTES");
 
     botonConsultarReporte.disabled = true;
 
@@ -426,6 +482,8 @@ async function iniciarModuloReportes() {
 
         const autorizado = await verificarSesion();
 
+        console.log("RESULTADO DE AUTORIZACION:", autorizado);
+
         if (!autorizado) return;
 
         moduloAutorizado = true;
@@ -434,19 +492,28 @@ async function iniciarModuloReportes() {
 
         fechaFinReporte.value = obtenerFechaLocal();
 
+        // CORRECCION: habilitar el boton antes de generar
+        // el primer reporte automaticamente.
+        botonConsultarReporte.disabled = false;
+
+        console.log("PASO 6: Iniciando generación del reporte");
+
         await generarReporte();
 
     } catch (error) {
 
-        console.error("Error iniciando reportes:", error);
+        console.error("ERROR INICIANDO REPORTES:", error);
 
         mostrarMensaje(
             "Error al iniciar el módulo: " + error.message,
             true
         );
 
+        botonConsultarReporte.disabled = false;
+
     }
 }
+
 
 // =============================================
 // EVENTOS
@@ -458,7 +525,9 @@ botonConsultarReporte.addEventListener(
 );
 
 // =============================================
-// EJECUTAR
+// EJECUTAR MODULO
 // =============================================
+
+console.log("CONTROLVENTAS: REPORTES.JS SE ESTA EJECUTANDO");
 
 iniciarModuloReportes();
